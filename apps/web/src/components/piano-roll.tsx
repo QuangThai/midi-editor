@@ -132,11 +132,11 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
   }, [song.notes]);
 
   return (
-    <div className="w-full h-full overflow-y-auto overflow-x-hidden bg-gray-50 border border-gray-200 rounded-lg">
+    <div className="w-full h-full overflow-y-auto overflow-x-hidden bg-linear-to-br from-gray-50 via-white to-gray-50 border border-gray-200/50 rounded-lg shadow-inner">
       <div ref={containerRef} className="relative w-full">
-        <div className="sticky top-0 z-40 bg-white border-b border-gray-200 flex overflow-visible">
+        <div className="sticky top-0 z-40 bg-linear-to-r from-white via-gray-50 to-white border-b border-gray-200/70 shadow-sm flex overflow-visible backdrop-blur-sm">
           <div
-            className="flex items-center justify-center border-r border-gray-200 bg-gray-100 font-semibold text-xs text-gray-600"
+            className="flex items-center justify-center border-r border-gray-200/70 bg-linear-to-b from-gray-100 to-gray-50 font-bold text-xs text-gray-700 uppercase tracking-wider"
             style={{ width: `${TIME_COL_WIDTH}px` }}
           >
             Time
@@ -144,11 +144,11 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
           {Array.from({ length: NUM_TRACKS }).map((_, i) => (
             <div
               key={i}
-              className="flex items-center justify-center border-r border-gray-200 bg-gray-50 font-medium text-xs text-gray-700 hover:bg-gray-100 transition-colors overflow-hidden px-2"
-              style={{ width: `${trackWidth}px`, height: "40px" }}
+              className="flex items-center justify-center border-r border-gray-200/70 bg-linear-to-b from-white to-gray-50/50 font-semibold text-xs text-gray-700 hover:bg-linear-to-b hover:from-indigo-50 hover:to-purple-50/30 transition-all duration-300 overflow-hidden px-2 group"
+              style={{ width: `${trackWidth}px`, height: "44px" }}
               title={song.trackLabels[i]}
             >
-              <span className="truncate w-full text-center">
+              <span className="truncate w-full text-center group-hover:text-indigo-700 transition-colors">
                 {song.trackLabels[i]}
               </span>
             </div>
@@ -157,13 +157,13 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
 
         <div className="flex">
           <div
-            className="bg-gray-100 border-r border-gray-200"
+            className="bg-linear-to-b from-gray-100/80 to-gray-50/50 border-r border-gray-200/70 backdrop-blur-sm"
             style={{ width: `${TIME_COL_WIDTH}px` }}
           >
             {timeMarkers.slice(0, -1).map((time, idx) => (
               <div
                 key={time}
-                className="border-b flex items-center justify-center border-gray-200 text-xs text-gray-600 font-mono pl-2"
+                className="border-b flex items-center justify-center border-gray-200/50 text-xs text-gray-600 font-mono pl-2 font-semibold"
                 style={{ height: `${rowHeights[idx]}px`, paddingTop: "2px" }}
               >
                 {formatTime(time)}
@@ -188,8 +188,9 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
                   y1={0}
                   x2={i * trackWidth}
                   y2={totalPixelHeight}
-                  stroke="#e5e7eb"
-                  strokeWidth="1"
+                  stroke={i === 0 || i === NUM_TRACKS ? "#cbd5e1" : "#e2e8f0"}
+                  strokeWidth={i === 0 || i === NUM_TRACKS ? "1.5" : "1"}
+                  opacity={i === 0 || i === NUM_TRACKS ? "0.8" : "0.5"}
                 />
               ))}
 
@@ -203,8 +204,9 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
                     y1={y}
                     x2={totalPixelWidth}
                     y2={y}
-                    stroke={isMajorMarker ? "#d1d5db" : "#f3f4f6"}
+                    stroke={isMajorMarker ? "#cbd5e1" : "#e2e8f0"}
                     strokeWidth={isMajorMarker ? "2" : "1"}
+                    opacity={isMajorMarker ? "0.6" : "0.3"}
                   />
                 );
               })}
@@ -217,7 +219,7 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
               {Array.from({ length: NUM_TRACKS }).map((_, trackIdx) => (
                 <div
                   key={`track-${trackIdx + 1}`}
-                  className="absolute hover:bg-blue-50/30 transition-colors cursor-pointer group"
+                  className="absolute hover:bg-linear-to-b hover:from-indigo-50/40 hover:to-purple-50/20 transition-all duration-300 cursor-pointer group"
                   style={{
                     left: `${trackIdx * trackWidth}px`,
                     top: 0,
@@ -330,7 +332,7 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
                         return (
                           <div key={note.id}>
                             <div
-                              className="absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group transition-transform duration-150 hover:scale-125 overflow-visible"
+                              className="absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group transition-all duration-300 hover:scale-125 hover:z-50 overflow-visible"
                               style={{
                                 left: `${x}px`,
                                 top: `${y}px`,
@@ -342,13 +344,13 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
                               }}
                             >
                               <div
-                                className="w-5 h-5 rounded-full border border-white/70 shadow-md ring-1 ring-black/5 group-hover:ring-black/10"
+                                className="w-5 h-5 rounded-full border-2 border-white/90 shadow-lg ring-2 ring-black/5 group-hover:ring-indigo-300/50 group-hover:shadow-xl group-hover:shadow-indigo-500/30 transition-all duration-300"
                                 style={{
                                   backgroundColor: note.color,
                                   boxShadow:
-                                    "0 4px 10px rgba(0,0,0,0.18), 0 0 0 2px rgba(255,255,255,0.8) inset",
+                                    "0 4px 12px rgba(0,0,0,0.2), 0 0 0 2px rgba(255,255,255,0.9) inset, 0 2px 4px rgba(0,0,0,0.1)",
                                   backgroundImage:
-                                    "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0.0) 60%)",
+                                    "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.0) 60%)",
                                 }}
                               />
                             </div>

@@ -14,7 +14,7 @@ export function Sheet({ open, onOpenChange, children }: SheetProps) {
     <div data-slot="sheet-root" aria-hidden={!open} className={cn(open ? "block" : "hidden")}> 
       {/* Overlay */}
       <div
-        className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-[1px]"
+        className="fixed inset-0 z-60 bg-black/40 backdrop-blur-[1px]"
         onClick={() => onOpenChange(false)}
       />
       {children}
@@ -39,8 +39,8 @@ export function SheetContent({ side = "right", className, children, ...props }: 
       role="dialog"
       aria-modal
       className={cn(
-        "fixed z-[61] bg-white shadow-xl border border-gray-200",
-        "rounded-none md:rounded-l-2xl",
+        "fixed z-61 bg-white shadow-xl border border-gray-200",
+        "rounded-none md:rounded-none",
         "animate-in slide-in-from-right md:duration-300",
         sideClasses,
         className

@@ -24,47 +24,49 @@ export const NoteList: React.FC<NoteListProps> = ({
   });
 
   return (
-    <div className="space-y-3">
-      <h3 className="font-semibold text-gray-900 flex items-center gap-2">
-        <Music className="w-4 h-4" />
-        Notes ({notes.length})
+    <div className="space-y-4">
+      <h3 className="font-bold text-lg text-gray-900 flex items-center gap-2">
+        <Music className="w-5 h-5 text-indigo-600" />
+        <span className="bg-linear-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">Notes ({notes.length})</span>
       </h3>
 
       <div className="space-y-2 max-h-96 overflow-y-auto">
         {notes.length === 0 ? (
-          <div className="text-center py-8 text-gray-500 text-sm">
+          <div className="text-center py-12 text-gray-500 text-sm bg-linear-to-br from-gray-50 to-white rounded-xl border border-dashed border-gray-200">
+            <Music className="w-8 h-8 mx-auto mb-2 text-gray-400" />
             No notes yet. Add one on the piano roll!
           </div>
         ) : (
-          sortedNotes.map((note) => (
+          sortedNotes.map((note, index) => (
             <Card
               key={note.id}
-              className="p-2.5 gap-0 flex flex-col border-gray-200/70 hover:border-gray-300 transition-colors rounded-lg hover:shadow-sm bg-white/80"
+              className="p-3 gap-0 flex flex-col border-gray-200/70 hover:border-indigo-300 transition-all duration-300 rounded-xl hover:shadow-md bg-white/90 hover-lift animate-fade-in"
               style={{
-                boxShadow: "inset 0 -1px 0 0 rgba(0,0,0,0.02)",
+                animationDelay: `${index * 0.03}s`,
+                boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
               }}
             >
               <div className="flex items-center justify-between gap-2 w-full">
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div
-                    className="w-5 h-5 rounded-full border border-white/70 shadow-sm ring-1 ring-black/5"
+                    className="w-6 h-6 rounded-full border-2 border-white/90 shadow-md ring-2 ring-black/5 hover:ring-indigo-300/50 transition-all duration-300"
                     style={{
                       backgroundColor: note.color,
                       boxShadow:
-                        "0 6px 14px rgba(0,0,0,0.12), 0 0 0 2px rgba(255,255,255,0.85) inset",
+                        "0 4px 12px rgba(0,0,0,0.15), 0 0 0 2px rgba(255,255,255,0.9) inset",
                       backgroundImage:
-                        "radial-gradient(circle at 28% 28%, rgba(255,255,255,0.9), rgba(255,255,255,0) 58%)",
+                        "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0) 60%)",
                     }}
                     aria-hidden
                   />
 
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium text-sm text-gray-900 truncate">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-sm text-gray-900 truncate">
                         {note.title}{" "}
                         {note.icon && <span className="ml-1">{note.icon}</span>}
                       </span>
-                      <span className="text-[11px] leading-4 px-1.5 py-0.5 rounded-md bg-gray-100 text-gray-700 font-mono shrink-0">
+                      <span className="text-xs leading-4 px-2 py-1 rounded-lg bg-linear-to-r from-gray-100 to-gray-50 text-gray-700 font-mono shrink-0 border border-gray-200/50">
                         T{note.track} · {formatTime(note.time)}
                       </span>
                     </div>
@@ -75,16 +77,16 @@ export const NoteList: React.FC<NoteListProps> = ({
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="hover:bg-gray-100"
+                    className="hover:bg-indigo-50 hover:text-indigo-600 hover:scale-110 transition-all duration-200"
                     aria-label="Edit note"
                     onClick={() => onEditNote(note)}
                   >
-                    <Edit2 className="w-3.5 h-3.5" />
+                    <Edit2 className="w-4 h-4" />
                   </Button>
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                    className="text-red-600 hover:text-red-700 hover:bg-red-50 hover:scale-110 transition-all duration-200"
                     aria-label="Delete note"
                     onClick={() => {
                       if (window.confirm(`Delete note \"${note.title}\"?`)) {
@@ -92,7 +94,7 @@ export const NoteList: React.FC<NoteListProps> = ({
                       }
                     }}
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4 h-4" />
                   </Button>
                 </div>
               </div>

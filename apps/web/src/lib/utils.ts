@@ -51,4 +51,11 @@ export const presetColors = [
   "#3B82F6", // blue
   "#8B5CF6", // purple
   "#EC4899", // pink
+  "#000000", // black
+  "#FFFFFF", // white
+  "#808080", // gray
+  "#C0C0C0", // silver
+  "#FF0000", // red
+  "#00FF00", // lime
+  "#0000FF", // blue
 ]
