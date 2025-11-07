@@ -12,7 +12,7 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "MIDI Editor - Piano Roll Music Sequencer",
   description:
-    "Create, visualize, and manage MIDI notes with a piano roll interface. Similar to FL Studio, Ableton Live, and GarageBand.",
+    "Create, visualize, and manage MIDI notes with a piano roll interface. Similar to FL Studio, Abelson Live, and GarageBand.",
   generator: "v0.app",
 };
 
