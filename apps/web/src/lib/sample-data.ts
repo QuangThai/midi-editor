@@ -1,0 +1,141 @@
+import type { Song } from "./types"
+import { generateId } from "./utils"
+
+export const ROCK_BEAT_SONG: Song = {
+  id: generateId(),
+  name: "Rock Beat 120 BPM",
+  description: "Simple rock drum pattern",
+  totalDuration: 30,
+  trackLabels: ["Kick", "Snare", "Hi-Hat", "Crash", "Ride", "Tom 1", "Tom 2", "Tambourine"],
+  notes: [
+    {
+      id: generateId(),
+      track: 1,
+      time: 0,
+      title: "Kick",
+      description: "Main kick drum hit",
+      color: "#EF4444",
+    },
+    {
+      id: generateId(),
+      track: 2,
+      time: 1,
+      title: "Snare",
+      description: "Backbeat snare",
+      color: "#3B82F6",
+    },
+    {
+      id: generateId(),
+      track: 1,
+      time: 2,
+      title: "Kick",
+      description: "Follow-up kick",
+      color: "#EF4444",
+    },
+    {
+      id: generateId(),
+      track: 3,
+      time: 0.5,
+      title: "Hi-Hat",
+      description: "Closed hi-hat",
+      color: "#10B981",
+    },
+    {
+      id: generateId(),
+      track: 1,
+      time: 4,
+      title: "Kick",
+      color: "#EF4444",
+    },
+    {
+      id: generateId(),
+      track: 2,
+      time: 5,
+      title: "Snare",
+      color: "#3B82F6",
+    },
+    {
+      id: generateId(),
+      track: 3,
+      time: 4.5,
+      title: "Hi-Hat",
+      color: "#10B981",
+    },
+  ],
+  tags: ["rock", "drums", "120bpm"],
+  createdAt: Date.now(),
+  updatedAt: Date.now(),
+}
+
+export const ELECTRONIC_SONG: Song = {
+  id: generateId(),
+  name: "Electronic Groove",
+  description: "Synth bassline with drums",
+  totalDuration: 60,
+  trackLabels: ["Lead Synth", "Bass", "Kick", "Snare", "Hi-Hat", "Pad", "Arp", "FX"],
+  notes: [
+    {
+      id: generateId(),
+      track: 3,
+      time: 0,
+      title: "Kick",
+      color: "#EF4444",
+    },
+    {
+      id: generateId(),
+      track: 2,
+      time: 0.5,
+      title: "Bass C",
+      description: "Root note",
+      color: "#8B5CF6",
+    },
+    {
+      id: generateId(),
+      track: 1,
+      time: 2,
+      title: "Lead",
+      description: "Melody line",
+      color: "#06B6D4",
+    },
+    {
+      id: generateId(),
+      track: 3,
+      time: 2,
+      title: "Kick",
+      color: "#EF4444",
+    },
+    {
+      id: generateId(),
+      track: 4,
+      time: 3,
+      title: "Snare",
+      color: "#F97316",
+    },
+    {
+      id: generateId(),
+      track: 5,
+      time: 2.5,
+      title: "Hi-Hat",
+      color: "#22C55E",
+    },
+    {
+      id: generateId(),
+      track: 1,
+      time: 4,
+      title: "Lead High",
+      color: "#06B6D4",
+    },
+    {
+      id: generateId(),
+      track: 2,
+      time: 4.5,
+      title: "Bass E",
+      color: "#8B5CF6",
+    },
+  ],
+  tags: ["electronic", "synth", "groove"],
+  createdAt: Date.now(),
+  updatedAt: Date.now(),
+}
+
+export const SAMPLE_SONGS = [ROCK_BEAT_SONG, ELECTRONIC_SONG]
